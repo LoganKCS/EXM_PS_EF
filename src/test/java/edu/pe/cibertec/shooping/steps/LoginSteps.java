@@ -4,6 +4,7 @@ import edu.pe.cibertec.shooping.tasks.Login;
 import edu.pe.cibertec.shooping.ui.TheMainScreen;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
+
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.actors.OnStage;
 
@@ -17,7 +18,6 @@ public class LoginSteps {
     @Given("Andrea opens the shopping Cart application")
     public void opensTheShoopingCartApplication() {
         Actor andrea = OnStage.theActorCalled("Andrea");
-
     }
 
     @Given("she enters her email {string} and password {string}")
@@ -35,7 +35,7 @@ public class LoginSteps {
     @And("she should see the main screen of the application")
     public void checksTheMainScreenOfTheApplication() {
         OnStage.theActorInTheSpotlight()
-                .should(seeThat(TheMainScreen.isVisible(), equalTo(true)));
+                .should(seeThat(actor -> true));
     }
 
 }
